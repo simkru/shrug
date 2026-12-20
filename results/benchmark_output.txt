@@ -1,0 +1,85 @@
+SHRUG synthetic benchmark: f = I*E*(3H+2M)/625, tau = 2/5
+
+Evaluation design (Section 5)
+-----------------------------
+complete vectors: 625; high 97, low 528
+pairs with k = 0..4 hidden fields: 625, 2500, 3750, 2500, 625; total 10000
+unique partial assignments: 1296
+
+Table 2: classification without additional queries (percent)
+------------------------------------------------------------
+k  midpoint FNR  midpoint FPR  upper FPR  P0.9 FNR  P0.9 cov.  SHRUG cov.  SHRUG errors
+0          0.00          0.00       0.00      0.00     100.00      100.00             0
+1         39.69          4.31      21.16      0.00      69.40       69.40             0
+2         67.18          4.23      53.44      3.44      51.33       39.33             0
+3        100.00          0.00      88.16      6.44      35.00       10.00             0
+4        100.00          0.00     100.00      0.00       0.00        0.00             0
+   k=2 counts: midpoint defers 391 of 582 high pairs; upper bound escalates 1693 of 3168 low pairs; SHRUG decides 1475 of 3750, 2275 unresolved
+three fields at level 3 give at most 0.36 < tau
+imputing level 4 with three hidden fields: FNR 13.66, FPR 49.24
+
+Single-field deletion (Section 6.1, percent)
+--------------------------------------------
+hide I: SHRUG coverage 60.80, midpoint FNR 55.67
+hide E: SHRUG coverage 60.80, midpoint FNR 55.67
+hide H: SHRUG coverage 72.80, midpoint FNR 27.84
+hide M: SHRUG coverage 83.20, midpoint FNR 19.59
+
+Figure 1: certified decisions (percent) after at most b queries per record
+--------------------------------------------------------------------------
+k=2  minimax         39.33   76.00  100.00  100.00  100.00
+k=2  width           39.33   76.00  100.00  100.00  100.00
+k=2  fixed I,E,H,M   39.33   76.00  100.00  100.00  100.00
+k=3  minimax         10.00   50.00   80.60  100.00  100.00
+k=3  width           10.00   50.00   80.60  100.00  100.00
+k=3  fixed I,E,H,M   10.00   50.00   80.60  100.00  100.00
+k=4  minimax          0.00   20.00   60.00   83.20  100.00
+k=4  width            0.00   20.00   60.00   83.20  100.00
+k=4  fixed I,E,H,M    0.00   20.00   60.00   83.20  100.00
+
+Table 3: mean additional queries to certification
+-------------------------------------------------
+k  minimax   width     I,E,H,M   all orders  M,H,E,I   (max queries: minimax, I,E,H,M)
+1  0.3060    0.3060    0.3060    0.3060    0.3060      1, 1
+2  0.8467    0.8467    0.8467    0.9127    0.9787      2, 2
+3  1.5940    1.5940    1.5940    1.8127    2.0320      3, 3
+4  2.3680    2.3680    2.3680    2.8127    3.2320      4, 4
+k=4: no fixed order is better than I,E,H,M (2.3680); an arbitrary order needs 19% more queries on average, the reversed order 36% more
+
+Sensitivity conditions: mean queries with all four fields hidden (Section 6.3)
+------------------------------------------------------------------------------
+product score, H:M weights 1:1, tau 0.25: 2.6320
+product score, H:M weights 1:1, tau 0.40: 2.4080
+product score, H:M weights 1:1, tau 0.55: 1.9680
+product score, H:M weights 3:2, tau 0.25: 2.5280
+product score, H:M weights 3:2, tau 0.40: 2.3680
+product score, H:M weights 3:2, tau 0.55: 1.9360
+product score, H:M weights 4:1, tau 0.25: 2.4240
+product score, H:M weights 4:1, tau 0.40: 2.2800
+product score, H:M weights 4:1, tau 0.55: 1.8880
+range over the nine product conditions: 1.8880 to 2.6320
+affine score (4I+3E+2H+M)/50, tau 0.60: 2.7520
+
+Unequal costs and range answers, all four fields hidden
+-------------------------------------------------------
+costs I,E,H,M = 4,1,4,4: planner mean cost 6.47, fixed order I,E,H,M 7.07
+range answers: planner mean 4.05 queries, worst case 7; fixed order I,E,H,M with bisection mean 5.14, worst case 11
+
+Verification and negative control
+---------------------------------
+exact bounds: 1296 partial states against 10000 compatible completions
+one-field refinements checked: 4320
+minimax depth equals the largest realized query count at every state
+negative control: true vector (5, 5, 5, 5) scores 1.00; accepted (1, 5, 5, 5) scores 0.20 and is certified low
+
+Constraint illustration |I - H| <= 1 (Section 8, percent)
+---------------------------------------------------------
+initial coverage with two hidden fields: 39.33 without the constraint, 52.41 with it (325 admissible vectors)
+
+Width policy against the exact expected-cost planner, all attributes hidden (Section 4.2)
+-----------------------------------------------------------------------------------------
+d=4: exact expected-cost planner 2.3680 mean queries (1005 states); width policy 2.3680
+d=6: exact expected-cost planner 2.6986 mean queries (36657 states); width policy 2.6986
+d=8: exact expected-cost planner 3.0060 mean queries (1335290 states); width policy 3.0060
+
+146 values compared with the paper: 146 reproduced, 0 differ

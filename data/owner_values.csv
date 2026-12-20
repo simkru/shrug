@@ -1,0 +1,9 @@
+service_id,protocol,role_hint,I,E,H,M,justification,filled_by_role,filled_date
+control:25,TLS (SMTP STARTTLS),mail relay on management host (system notifications),2,3,2,2,internal alert mail; internal network; short-lived content; Postfix needs only OpenSSL upgrade,lab owner (values proposed with AI assistance from host roles; reviewed and confirmed),2026-10-11
+mailsrv:22,SSH,mail server admin access (Rocky 9),4,3,3,3,admin sessions may carry mailbox data; admin network; no PQ SSH KEX on Rocky 9 -> OS major upgrade,lab owner (values proposed with AI assistance from host roles; reviewed and confirmed),2026-10-11
+mailweb:22,SSH,webmail host admin access (Rocky 9),4,3,3,3,as mailsrv,lab owner (values proposed with AI assistance from host roles; reviewed and confirmed),2026-10-11
+rproxy:443,TLS,public reverse proxy for web apps (HAProxy),4,5,4,2,user logins and personal data; internet-facing; personal data 7-15 years; HAProxy needs OpenSSL 3.5,lab owner (values proposed with AI assistance from host roles; reviewed and confirmed),2026-10-11
+sso1:8443,TLS,SSO node behind load balancer (nginx),5,3,3,2,credentials and identity data; internal behind sso_haproxy; nginx upgrade,lab owner (values proposed with AI assistance from host roles; reviewed and confirmed),2026-10-11
+sso2:8443,TLS,SSO node behind load balancer (nginx),5,3,3,2,as sso1,lab owner (values proposed with AI assistance from host roles; reviewed and confirmed),2026-10-11
+sso3:8443,TLS,SSO node behind load balancer (nginx),5,3,3,2,as sso1,lab owner (values proposed with AI assistance from host roles; reviewed and confirmed),2026-10-11
+sso_haproxy:443,TLS,public SSO entry point (HAProxy),5,5,3,2,credentials; internet-facing; HAProxy upgrade,lab owner (values proposed with AI assistance from host roles; reviewed and confirmed),2026-10-11

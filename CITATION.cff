@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "SHRUG: program and data"
+type: software
+authors:
+  - given-names: "Simas"
+    family-names: "Krušniauskas"
+    orcid: "https://orcid.org/0009-0007-5982-3430"
+    affiliation: "Kaunas University of Technology"
+  - given-names: "Šarūnas"
+    family-names: "Grigaliūnas"
+    orcid: "https://orcid.org/0000-0001-9268-9244"
+    affiliation: "Kaunas University of Technology"
+repository-code: "https://github.com/simkru/shrug"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-20"
+preferred-citation:
+  type: conference-paper
+  title: "SHRUG: Evidence-Aware Post-Quantum Migration Prioritization under Incomplete Cryptographic Inventories"
+  authors:
+    - given-names: "Simas"
+      family-names: "Krušniauskas"
+      orcid: "https://orcid.org/0009-0007-5982-3430"
+    - given-names: "Šarūnas"
+      family-names: "Grigaliūnas"
+      orcid: "https://orcid.org/0000-0001-9268-9244"
+  collection-title: "Proceedings of the 13th International Conference on Information Systems Security and Privacy (ICISSP 2027)"
+  year: 2027
